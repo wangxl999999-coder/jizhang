@@ -20,11 +20,11 @@
       </view>
       <view class="stat-item">
         <text class="stat-label">总工时</text>
-        <text class="stat-value text-success">{{shiftSummary.totalHours}}h</text>
+        <text class="stat-value text-success">{{shiftSummary.totalHoursText}}h</text>
       </view>
       <view class="stat-item">
         <text class="stat-label">总收入</text>
-        <text class="stat-value text-warning">¥{{shiftSummary.totalIncome.toFixed(2)}}</text>
+        <text class="stat-value text-warning">¥{{shiftSummary.totalIncomeText}}</text>
       </view>
     </view>
   </view>
@@ -35,8 +35,8 @@
         <view class="shift-name">{{item.name}}</view>
         <view class="shift-stats">
           <text class="stat">{{item.recordCount}}次</text>
-          <text class="stat">{{item.totalHours.toFixed(1)}}h</text>
-          <text class="stat text-success">¥{{item.totalIncome.toFixed(2)}}</text>
+          <text class="stat">{{item.totalHoursText}}h</text>
+          <text class="stat text-success">¥{{item.totalIncomeText}}</text>
         </view>
       </view>
       
@@ -59,7 +59,7 @@
             <text class="type">{{getTypeName(record.type)}}</text>
             <text class="hours">{{record.hours}}h</text>
           </view>
-          <view class="detail-amount text-success">+¥{{getRecordAmount(record).toFixed(2)}}</view>
+          <view class="detail-amount text-success">+¥{{record.amountText}}</view>
         </view>
       </view>
     </view>

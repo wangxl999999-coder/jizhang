@@ -211,6 +211,7 @@ Page({
     if (!currentBook) return
 
     let calculatedAmount = null
+    let calculatedAmountText = null
     const record = {
       type: recordType,
       hours: parseFloat(hours) || 0,
@@ -233,7 +234,11 @@ Page({
       }
     }
 
-    this.setData({ calculatedAmount })
+    if (calculatedAmount !== null) {
+      calculatedAmountText = Math.abs(calculatedAmount).toFixed(2)
+    }
+
+    this.setData({ calculatedAmount, calculatedAmountText })
   },
 
   validate() {

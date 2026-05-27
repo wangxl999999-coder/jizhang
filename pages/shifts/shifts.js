@@ -104,17 +104,27 @@ Page({
         day,
         date: `${currentYear}-${String(currentMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`
       }))
+      const formattedRecords = shift.records.sort((a, b) => a.date.localeCompare(b.date)).map(r => ({
+        ...r,
+        amountText: calculator.calculateRecordAmount(r, currentBook).toFixed(2)
+      }))
       return {
         ...shift,
         workDays,
-        records: shift.records.sort((a, b) => a.date.localeCompare(b.date))
+        records: formattedRecords,
+        totalHoursText: shift.totalHours.toFixed(1),
+        totalIncomeText: shift.totalIncome.toFixed(2)
       }
     }).sort((a, b) => b.totalIncome - a.totalIncome)
 
+    const totalHours = shiftList.reduce((sum, s) => sum + s.totalHours, 0)
+    const totalIncome = shiftList.reduce((sum, s) => sum + s.totalIncome, 0)
     const shiftSummary = {
       totalShifts: shiftList.reduce((sum, s) => sum + s.recordCount, 0),
-      totalHours: shiftList.reduce((sum, s) => sum + s.totalHours, 0),
-      totalIncome: shiftList.reduce((sum, s) => sum + s.totalIncome, 0)
+      totalHours: totalHours,
+      totalIncome: totalIncome,
+      totalHoursText: totalHours.toFixed(1),
+      totalIncomeText: totalIncome.toFixed(2)
     }
 
     this.setData({

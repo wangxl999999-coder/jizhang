@@ -85,11 +85,19 @@ Page({
       }
     }
 
+    const totalHours = calculator.calculateTotalHours(records)
+    const totalIncome = calculator.calculateTotalIncome(records, currentBook)
+    const totalExpense = calculator.calculateTotalExpense(records)
+    const netIncome = calculator.calculateNetIncome(records, currentBook)
+    
     const stats = {
-      totalHours: calculator.calculateTotalHours(records),
-      totalIncome: calculator.calculateTotalIncome(records, currentBook),
-      totalExpense: calculator.calculateTotalExpense(records),
-      netIncome: calculator.calculateNetIncome(records, currentBook)
+      totalHours,
+      totalIncome,
+      totalExpense,
+      netIncome,
+      totalIncomeText: totalIncome.toFixed(2),
+      totalExpenseText: totalExpense.toFixed(2),
+      netIncomeText: netIncome.toFixed(2)
     }
 
     const typeBreakdown = this.calculateTypeBreakdown(records, currentBook)
@@ -132,7 +140,10 @@ Page({
       breakdown[record.type].count++
     })
 
-    return Object.values(breakdown).sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))
+    return Object.values(breakdown).sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount)).map(item => ({
+      ...item,
+      amountText: Math.abs(item.amount).toFixed(2)
+    }))
   },
 
   calculateDailyList(records, currentBook) {
@@ -141,7 +152,9 @@ Page({
       .sort((a, b) => b.localeCompare(a))
       .map(date => ({
         date,
-        ...grouped[date]
+        ...grouped[date],
+        totalIncomeText: grouped[date].totalIncome.toFixed(2),
+        totalExpenseText: grouped[date].totalExpense.toFixed(2)
       }))
   },
 

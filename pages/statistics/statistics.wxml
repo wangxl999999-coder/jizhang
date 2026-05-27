@@ -55,15 +55,15 @@
       </view>
       <view class="summary-item">
         <view class="summary-label">总收入</view>
-        <view class="summary-value text-success">¥{{stats.totalIncome.toFixed(2)}}</view>
+        <view class="summary-value text-success">¥{{stats.totalIncomeText}}</view>
       </view>
       <view class="summary-item">
         <view class="summary-label">总支出</view>
-        <view class="summary-value text-danger">¥{{stats.totalExpense.toFixed(2)}}</view>
+        <view class="summary-value text-danger">¥{{stats.totalExpenseText}}</view>
       </view>
       <view class="summary-item">
         <view class="summary-label">净收入</view>
-        <view class="summary-value text-warning">¥{{stats.netIncome.toFixed(2)}}</view>
+        <view class="summary-value text-warning">¥{{stats.netIncomeText}}</view>
       </view>
     </view>
   </view>
@@ -78,7 +78,7 @@
           <view class="breakdown-count text-sm text-gray">{{item.count}}笔</view>
         </view>
         <view class="breakdown-amount {{item.category === 'income' ? 'text-success' : 'text-danger'}}">
-          {{item.category === 'income' ? '+' : '-'}}¥{{Math.abs(item.amount).toFixed(2)}}
+          {{item.category === 'income' ? '+' : '-'}}¥{{item.amountText}}
         </view>
       </view>
     </view>
@@ -92,8 +92,8 @@
         <text class="date-hours text-sm text-gray">{{item.totalHours}}h</text>
       </view>
       <view class="daily-amounts">
-        <text class="income text-success">+¥{{item.totalIncome.toFixed(2)}}</text>
-        <text class="expense text-danger">-¥{{item.totalExpense.toFixed(2)}}</text>
+        <text class="income text-success">+¥{{item.totalIncomeText}}</text>
+        <text class="expense text-danger">-¥{{item.totalExpenseText}}</text>
       </view>
     </view>
     <view class="empty" wx:if="{{dailyList.length === 0}}">

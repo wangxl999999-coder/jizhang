@@ -82,11 +82,18 @@ Page({
     const lastMonth = dateUtil.getPreviousMonth(currentYear, currentMonth)
     const lastMonthRecords = storage.getRecordsByMonth(currentBook.id, lastMonth.year, lastMonth.month)
 
+    const totalHours = calculator.calculateTotalHours(currentMonthRecords)
+    const totalIncome = calculator.calculateTotalIncome(currentMonthRecords, currentBook)
+    const totalExpense = calculator.calculateTotalExpense(currentMonthRecords)
+    const pendingSettlement = calculator.calculatePendingSettlement(currentMonthRecords, currentBook)
+    
     const currentMonthStats = {
-      totalHours: calculator.calculateTotalHours(currentMonthRecords),
-      totalIncome: calculator.calculateTotalIncome(currentMonthRecords, currentBook),
-      totalExpense: calculator.calculateTotalExpense(currentMonthRecords),
-      pendingSettlement: calculator.calculatePendingSettlement(currentMonthRecords, currentBook)
+      totalHours,
+      totalIncome,
+      totalExpense,
+      pendingSettlement,
+      totalIncomeText: totalIncome.toFixed(2),
+      pendingSettlementText: pendingSettlement.toFixed(2)
     }
 
     const lastMonthStats = {
@@ -96,14 +103,20 @@ Page({
 
     const incomeCompare = currentMonthStats.totalIncome - lastMonthStats.totalIncome
     const hoursCompare = currentMonthStats.totalHours - lastMonthStats.totalHours
+    const incomeRate = lastMonthStats.totalIncome > 0 ? (incomeCompare / lastMonthStats.totalIncome) * 100 : 100
+    const hoursRate = lastMonthStats.totalHours > 0 ? (hoursCompare / lastMonthStats.totalHours) * 100 : 100
 
     const monthCompare = {
       incomeCompare,
       incomeTrend: incomeCompare >= 0 ? 1 : -1,
-      incomeRate: lastMonthStats.totalIncome > 0 ? (incomeCompare / lastMonthStats.totalIncome) * 100 : 100,
+      incomeRate,
       hoursCompare,
       hoursTrend: hoursCompare >= 0 ? 1 : -1,
-      hoursRate: lastMonthStats.totalHours > 0 ? (hoursCompare / lastMonthStats.totalHours) * 100 : 100
+      hoursRate,
+      incomeCompareText: incomeCompare.toFixed(2),
+      hoursCompareText: hoursCompare.toFixed(1),
+      incomeRateText: Math.abs(incomeRate).toFixed(1),
+      hoursRateText: Math.abs(hoursRate).toFixed(1)
     }
 
     this.setData({
@@ -120,6 +133,10 @@ Page({
     const records = storage.getRecordsByMonth(currentBook.id, currentYear, currentMonth)
     const dailyData = calculator.groupRecordsByDate(records, currentBook)
     
+    Object.keys(dailyData).forEach(date => {
+      dailyData[date].netIncomeText = dailyData[date].netIncome.toFixed(0)
+    })
+    
     this.setData({ dailyData })
   },
 
@@ -129,15 +146,26 @@ Page({
 
     const records = storage.getRecordsByDate(currentBook.id, selectedDate)
     
+    const totalHours = calculator.calculateTotalHours(records)
+    const totalIncome = calculator.calculateTotalIncome(records, currentBook)
+    const totalExpense = calculator.calculateTotalExpense(records)
+    const netIncome = calculator.calculateNetIncome(records, currentBook)
+    
     const selectedDayStats = {
-      totalHours: calculator.calculateTotalHours(records),
-      totalIncome: calculator.calculateTotalIncome(records, currentBook),
-      totalExpense: calculator.calculateTotalExpense(records),
-      netIncome: calculator.calculateNetIncome(records, currentBook)
+      totalHours,
+      totalIncome,
+      totalExpense,
+      netIncome,
+      totalIncomeText: totalIncome.toFixed(2)
     }
 
+    const formattedRecords = records.map(r => ({
+      ...r,
+      amountText: Math.abs(calculator.calculateRecordAmount(r, currentBook)).toFixed(2)
+    }))
+
     this.setData({
-      selectedDayRecords: records,
+      selectedDayRecords: formattedRecords,
       selectedDayStats
     })
   },

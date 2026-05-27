@@ -7,7 +7,23 @@ Page({
     bookName: '',
     hourlyRate: '20',
     overtimeRate: '1.5',
-    ratePresets: [1, 1.5, 2, 2.5, 3]
+    ratePresets: [1, 1.5, 2, 2.5, 3],
+    previewNormal: '160.00',
+    previewOvertime: '60.00',
+    previewTotal: '220.00'
+  },
+
+  updatePreview() {
+    const hourlyRate = parseFloat(this.data.hourlyRate) || 0
+    const overtimeRate = parseFloat(this.data.overtimeRate) || 1
+    const normal = hourlyRate * 8
+    const overtime = hourlyRate * overtimeRate * 2
+    const total = normal + overtime
+    this.setData({
+      previewNormal: normal.toFixed(2),
+      previewOvertime: overtime.toFixed(2),
+      previewTotal: total.toFixed(2)
+    })
   },
 
   onLoad(options) {
@@ -24,6 +40,7 @@ Page({
         })
       }
     }
+    this.updatePreview()
   },
 
   onNameInput(e) {
@@ -32,15 +49,18 @@ Page({
 
   onHourlyRateInput(e) {
     this.setData({ hourlyRate: e.detail.value })
+    this.updatePreview()
   },
 
   onOvertimeRateInput(e) {
     this.setData({ overtimeRate: e.detail.value })
+    this.updatePreview()
   },
 
   selectRatePreset(e) {
     const rate = e.currentTarget.dataset.rate
     this.setData({ overtimeRate: rate.toString() })
+    this.updatePreview()
   },
 
   validate() {

@@ -52,17 +52,15 @@
       <view class="preview-title">薪资计算示例</view>
       <view class="preview-item">
         <text>正常8小时：</text>
-        <text class="text-success">¥{{(parseFloat(hourlyRate || 0) * 8).toFixed(2)}}</text>
+        <text class="text-success">¥{{previewNormal}}</text>
       </view>
       <view class="preview-item">
         <text>加班2小时：</text>
-        <text class="text-warning">¥{{(parseFloat(hourlyRate || 0) * parseFloat(overtimeRate || 1) * 2).toFixed(2)}}</text>
+        <text class="text-warning">¥{{previewOvertime}}</text>
       </view>
       <view class="preview-total">
         <text>当日合计：</text>
-        <text class="text-primary text-bold text-lg">
-          ¥{{(parseFloat(hourlyRate || 0) * 8 + parseFloat(hourlyRate || 0) * parseFloat(overtimeRate || 1) * 2).toFixed(2)}}
-        </text>
+        <text class="text-primary text-bold text-lg">¥{{previewTotal}}</text>
       </view>
     </view>
   </view>

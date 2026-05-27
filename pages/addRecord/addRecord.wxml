@@ -149,7 +149,7 @@
     <view class="preview card" wx:if="{{calculatedAmount !== null}}">
       <view class="preview-title">预估金额</view>
       <view class="preview-amount {{category === 'income' ? 'text-success' : 'text-danger'}}">
-        {{category === 'income' ? '+' : '-'}}¥{{Math.abs(calculatedAmount).toFixed(2)}}
+        {{category === 'income' ? '+' : '-'}}¥{{calculatedAmountText}}
       </view>
     </view>
   </view>

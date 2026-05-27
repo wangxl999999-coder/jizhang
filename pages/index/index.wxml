@@ -12,11 +12,11 @@
       </view>
       <view class="stat-item">
         <view class="stat-label">本月收入</view>
-        <view class="stat-value text-success">¥{{currentMonthStats.totalIncome.toFixed(2)}}</view>
+        <view class="stat-value text-success">¥{{currentMonthStats.totalIncomeText}}</view>
       </view>
       <view class="stat-item">
         <view class="stat-label">待结算</view>
-        <view class="stat-value text-warning">¥{{currentMonthStats.pendingSettlement.toFixed(2)}}</view>
+        <view class="stat-value text-warning">¥{{currentMonthStats.pendingSettlementText}}</view>
       </view>
     </view>
     
@@ -26,15 +26,15 @@
         <view class="compare-item">
           <text>收入：</text>
           <text class="{{monthCompare.incomeTrend > 0 ? 'text-success' : 'text-danger'}}">
-            {{monthCompare.incomeTrend > 0 ? '+' : ''}}{{monthCompare.incomeCompare.toFixed(2)}}元
-            ({{monthCompare.incomeTrend > 0 ? '↑' : '↓'}}{{Math.abs(monthCompare.incomeRate).toFixed(1)}}%)
+            {{monthCompare.incomeTrend > 0 ? '+' : ''}}{{monthCompare.incomeCompareText}}元
+            ({{monthCompare.incomeTrend > 0 ? '↑' : '↓'}}{{monthCompare.incomeRateText}}%)
           </text>
         </view>
         <view class="compare-item">
           <text>工时：</text>
           <text class="{{monthCompare.hoursTrend > 0 ? 'text-success' : 'text-danger'}}">
-            {{monthCompare.hoursTrend > 0 ? '+' : ''}}{{monthCompare.hoursCompare.toFixed(1)}}h
-            ({{monthCompare.hoursTrend > 0 ? '↑' : '↓'}}{{Math.abs(monthCompare.hoursRate).toFixed(1)}}%)
+            {{monthCompare.hoursTrend > 0 ? '+' : ''}}{{monthCompare.hoursCompareText}}h
+            ({{monthCompare.hoursTrend > 0 ? '↑' : '↓'}}{{monthCompare.hoursRateText}}%)
           </text>
         </view>
       </view>
@@ -67,7 +67,7 @@
         <view wx:if="{{item}}">
           <view class="day-number">{{item.day}}</view>
           <view class="day-income" wx:if="{{dailyData[item.date]}}">
-            ¥{{dailyData[item.date].netIncome.toFixed(0)}}
+            ¥{{dailyData[item.date].netIncomeText}}
           </view>
         </view>
       </view>
@@ -79,7 +79,7 @@
       <view class="detail-title">{{selectedDate}} 明细</view>
       <view class="detail-summary">
         <text class="text-sm text-gray">工时：{{selectedDayStats.totalHours}}h</text>
-        <text class="text-sm text-success ml-20">收入：¥{{selectedDayStats.totalIncome.toFixed(2)}}</text>
+        <text class="text-sm text-success ml-20">收入：¥{{selectedDayStats.totalIncomeText}}</text>
       </view>
     </view>
     
@@ -99,7 +99,7 @@
           <view class="record-desc text-sm text-gray">{{getRecordDesc(item)}}</view>
         </view>
         <view class="record-amount {{getTypeClass(item.type)}}">
-          {{getTypeClass(item.type) === 'income' ? '+' : '-'}}¥{{Math.abs(getRecordAmount(item)).toFixed(2)}}
+          {{getTypeClass(item.type) === 'income' ? '+' : '-'}}¥{{item.amountText}}
         </view>
       </view>
     </view>
