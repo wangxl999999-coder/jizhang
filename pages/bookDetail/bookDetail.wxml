@@ -28,7 +28,7 @@
 
     <view class="form-item">
       <view class="form-label">加班倍率</view>
-      <view class="rate-preset">
+      <view class="preset-group">
         <view 
           class="preset-btn {{overtimeRate === item ? 'active' : ''}}"
           wx:for="{{ratePresets}}"

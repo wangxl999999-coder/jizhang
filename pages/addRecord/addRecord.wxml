@@ -62,7 +62,7 @@
 
     <view class="form-item" wx:if="{{isHoursType}}">
       <view class="form-label">时长（小时）</view>
-      <view class="hours-preset">
+      <view class="preset-group">
         <view 
           class="preset-btn {{hours === item ? 'active' : ''}}"
           wx:for="{{hoursPresets}}"
@@ -117,7 +117,7 @@
 
     <view class="form-item" wx:if="{{isHoursType}}">
       <view class="form-label">班次</view>
-      <view class="shift-preset">
+      <view class="preset-group">
         <view 
           class="preset-btn {{shift === item ? 'active' : ''}}"
           wx:for="{{shiftPresets}}"
