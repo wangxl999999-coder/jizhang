@@ -1,0 +1,161 @@
+<view class="container">
+  <view class="form-card card">
+    <view class="form-header">
+      <text class="form-title">{{isEdit ? '编辑记录' : '新增记录'}}</text>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">账本</view>
+      <picker class="picker" range="{{books}}" range-key="name" value="{{selectedBookIndex}}" bindchange="onBookChange">
+        <view class="picker-content">
+          <text>{{currentBook.name}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">类型</view>
+      <view class="type-tabs">
+        <view 
+          class="type-tab {{category === 'income' ? 'active' : ''}}"
+          data-category="income"
+          bindtap="switchCategory"
+        >
+          收入
+        </view>
+        <view 
+          class="type-tab {{category === 'expense' ? 'active' : ''}}"
+          data-category="expense"
+          bindtap="switchCategory"
+        >
+          支出
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">记录类型</view>
+      <view class="type-grid">
+        <view 
+          class="type-item {{recordType === item.value ? 'active' : ''}}"
+          wx:for="{{typeList}}"
+          wx:key="value"
+          data-value="{{item.value}}"
+          bindtap="selectType"
+        >
+          <view class="type-icon">{{item.icon}}</view>
+          <view class="type-name">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">日期</view>
+      <picker class="picker" mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="picker-content">
+          <text>{{date}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item" wx:if="{{isHoursType}}">
+      <view class="form-label">时长（小时）</view>
+      <view class="hours-preset">
+        <view 
+          class="preset-btn {{hours === item ? 'active' : ''}}"
+          wx:for="{{hoursPresets}}"
+          wx:key="*this"
+          data-hours="{{item}}"
+          bindtap="selectHoursPreset"
+        >
+          {{item}}h
+        </view>
+      </view>
+      <input 
+        class="input" 
+        type="digit" 
+        placeholder="请输入时长" 
+        value="{{hours}}"
+        bindinput="onHoursInput"
+      />
+    </view>
+
+    <view class="form-item" wx:if="{{recordType === 'piecework'}}">
+      <view class="form-label">数量</view>
+      <input 
+        class="input" 
+        type="digit" 
+        placeholder="请输入数量" 
+        value="{{quantity}}"
+        bindinput="onQuantityInput"
+      />
+    </view>
+
+    <view class="form-item" wx:if="{{recordType === 'piecework'}}">
+      <view class="form-label">单价（元）</view>
+      <input 
+        class="input" 
+        type="digit" 
+        placeholder="请输入单价" 
+        value="{{unitPrice}}"
+        bindinput="onUnitPriceInput"
+      />
+    </view>
+
+    <view class="form-item" wx:if="{{isAmountType}}">
+      <view class="form-label">金额（元）</view>
+      <input 
+        class="input" 
+        type="digit" 
+        placeholder="请输入金额" 
+        value="{{amount}}"
+        bindinput="onAmountInput"
+      />
+    </view>
+
+    <view class="form-item" wx:if="{{isHoursType}}">
+      <view class="form-label">班次</view>
+      <view class="shift-preset">
+        <view 
+          class="preset-btn {{shift === item ? 'active' : ''}}"
+          wx:for="{{shiftPresets}}"
+          wx:key="*this"
+          data-shift="{{item}}"
+          bindtap="selectShift"
+        >
+          {{item}}
+        </view>
+      </view>
+      <input 
+        class="input" 
+        placeholder="自定义班次（可选）" 
+        value="{{shift}}"
+        bindinput="onShiftInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">备注</view>
+      <input 
+        class="input" 
+        placeholder="添加备注（可选）" 
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+      />
+    </view>
+
+    <view class="preview card" wx:if="{{calculatedAmount !== null}}">
+      <view class="preview-title">预估金额</view>
+      <view class="preview-amount {{category === 'income' ? 'text-success' : 'text-danger'}}">
+        {{category === 'income' ? '+' : '-'}}¥{{Math.abs(calculatedAmount).toFixed(2)}}
+      </view>
+    </view>
+  </view>
+
+  <view class="form-actions">
+    <button class="btn-danger" wx:if="{{isEdit}}" bindtap="deleteRecord">删除</button>
+    <button class="btn-primary" bindtap="saveRecord">{{isEdit ? '保存修改' : '保存'}}</button>
+  </view>
+</view>

@@ -1,0 +1,107 @@
+<view class="container">
+  <view class="mode-selector card">
+    <view 
+      class="mode-btn {{mode === 'month' ? 'active' : ''}}"
+      data-mode="month"
+      bindtap="switchMode"
+    >
+      自然月
+    </view>
+    <view 
+      class="mode-btn {{mode === 'custom' ? 'active' : ''}}"
+      data-mode="custom"
+      bindtap="switchMode"
+    >
+      自定义
+    </view>
+  </view>
+
+  <view class="date-selector card" wx:if="{{mode === 'month'}}">
+    <picker mode="date" fields="month" value="{{monthPickerValue}}" bindchange="onMonthChange">
+      <view class="picker-content flex-between">
+        <text>{{currentYear}}年{{currentMonth}}月</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="date-range card" wx:if="{{mode === 'custom'}}">
+    <view class="range-item">
+      <text class="range-label">开始日期</text>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view class="picker-content">
+          <text>{{startDate}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    <view class="range-divider">至</view>
+    <view class="range-item">
+      <text class="range-label">结束日期</text>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <view class="picker-content">
+          <text>{{endDate}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="stats-summary card">
+    <view class="summary-grid">
+      <view class="summary-item">
+        <view class="summary-label">总工时</view>
+        <view class="summary-value text-primary">{{stats.totalHours}}h</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-label">总收入</view>
+        <view class="summary-value text-success">¥{{stats.totalIncome.toFixed(2)}}</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-label">总支出</view>
+        <view class="summary-value text-danger">¥{{stats.totalExpense.toFixed(2)}}</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-label">净收入</view>
+        <view class="summary-value text-warning">¥{{stats.netIncome.toFixed(2)}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="type-breakdown card">
+    <view class="section-title">分类明细</view>
+    <view class="breakdown-list">
+      <view class="breakdown-item" wx:for="{{typeBreakdown}}" wx:key="type">
+        <view class="breakdown-icon">{{item.icon}}</view>
+        <view class="breakdown-info">
+          <view class="breakdown-name">{{item.name}}</view>
+          <view class="breakdown-count text-sm text-gray">{{item.count}}笔</view>
+        </view>
+        <view class="breakdown-amount {{item.category === 'income' ? 'text-success' : 'text-danger'}}">
+          {{item.category === 'income' ? '+' : '-'}}¥{{Math.abs(item.amount).toFixed(2)}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="daily-list card">
+    <view class="section-title">每日明细</view>
+    <view class="daily-item" wx:for="{{dailyList}}" wx:key="date">
+      <view class="daily-date">
+        <text class="date-text">{{item.date}}</text>
+        <text class="date-hours text-sm text-gray">{{item.totalHours}}h</text>
+      </view>
+      <view class="daily-amounts">
+        <text class="income text-success">+¥{{item.totalIncome.toFixed(2)}}</text>
+        <text class="expense text-danger">-¥{{item.totalExpense.toFixed(2)}}</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{dailyList.length === 0}}">
+      <text>暂无数据</text>
+    </view>
+  </view>
+
+  <view class="export-section">
+    <button class="btn-primary export-btn" bindtap="exportData">导出表格</button>
+  </view>
+</view>

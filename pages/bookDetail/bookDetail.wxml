@@ -1,0 +1,73 @@
+<view class="container">
+  <view class="form-card card">
+    <view class="form-header">
+      <text class="form-title">{{isEdit ? '编辑账本' : '新建账本'}}</text>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">账本名称</view>
+      <input 
+        class="input" 
+        placeholder="请输入账本名称" 
+        value="{{bookName}}"
+        bindinput="onNameInput"
+        maxlength="20"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">时薪（元/小时）</view>
+      <input 
+        class="input" 
+        type="digit" 
+        placeholder="请输入每小时薪资" 
+        value="{{hourlyRate}}"
+        bindinput="onHourlyRateInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">加班倍率</view>
+      <view class="rate-preset">
+        <view 
+          class="preset-btn {{overtimeRate === item ? 'active' : ''}}"
+          wx:for="{{ratePresets}}"
+          wx:key="*this"
+          data-rate="{{item}}"
+          bindtap="selectRatePreset"
+        >
+          {{item}}x
+        </view>
+      </view>
+      <input 
+        class="input" 
+        type="digit" 
+        placeholder="自定义倍率" 
+        value="{{overtimeRate}}"
+        bindinput="onOvertimeRateInput"
+      />
+    </view>
+
+    <view class="preview card">
+      <view class="preview-title">薪资计算示例</view>
+      <view class="preview-item">
+        <text>正常8小时：</text>
+        <text class="text-success">¥{{(parseFloat(hourlyRate || 0) * 8).toFixed(2)}}</text>
+      </view>
+      <view class="preview-item">
+        <text>加班2小时：</text>
+        <text class="text-warning">¥{{(parseFloat(hourlyRate || 0) * parseFloat(overtimeRate || 1) * 2).toFixed(2)}}</text>
+      </view>
+      <view class="preview-total">
+        <text>当日合计：</text>
+        <text class="text-primary text-bold text-lg">
+          ¥{{(parseFloat(hourlyRate || 0) * 8 + parseFloat(hourlyRate || 0) * parseFloat(overtimeRate || 1) * 2).toFixed(2)}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-actions">
+    <button class="btn-primary" bindtap="saveBook">{{isEdit ? '保存修改' : '创建账本'}}</button>
+  </view>
+</view>

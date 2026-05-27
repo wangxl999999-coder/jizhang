@@ -1,0 +1,143 @@
+<view class="container">
+  <view class="dashboard card">
+    <view class="book-selector" bindtap="showBookSelector">
+      <text class="book-name">{{currentBook.name}}</text>
+      <text class="arrow">▼</text>
+    </view>
+    
+    <view class="dashboard-stats">
+      <view class="stat-item">
+        <view class="stat-label">本月工时</view>
+        <view class="stat-value text-primary">{{currentMonthStats.totalHours}}h</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-label">本月收入</view>
+        <view class="stat-value text-success">¥{{currentMonthStats.totalIncome.toFixed(2)}}</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-label">待结算</view>
+        <view class="stat-value text-warning">¥{{currentMonthStats.pendingSettlement.toFixed(2)}}</view>
+      </view>
+    </view>
+    
+    <view class="compare-section">
+      <view class="compare-title">环比上月</view>
+      <view class="compare-content">
+        <view class="compare-item">
+          <text>收入：</text>
+          <text class="{{monthCompare.incomeTrend > 0 ? 'text-success' : 'text-danger'}}">
+            {{monthCompare.incomeTrend > 0 ? '+' : ''}}{{monthCompare.incomeCompare.toFixed(2)}}元
+            ({{monthCompare.incomeTrend > 0 ? '↑' : '↓'}}{{Math.abs(monthCompare.incomeRate).toFixed(1)}}%)
+          </text>
+        </view>
+        <view class="compare-item">
+          <text>工时：</text>
+          <text class="{{monthCompare.hoursTrend > 0 ? 'text-success' : 'text-danger'}}">
+            {{monthCompare.hoursTrend > 0 ? '+' : ''}}{{monthCompare.hoursCompare.toFixed(1)}}h
+            ({{monthCompare.hoursTrend > 0 ? '↑' : '↓'}}{{Math.abs(monthCompare.hoursRate).toFixed(1)}}%)
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="calendar card">
+    <view class="calendar-header">
+      <view class="month-nav" bindtap="prevMonth">
+        <text>◀</text>
+      </view>
+      <view class="month-title">{{currentYear}}年{{currentMonth}}月</view>
+      <view class="month-nav" bindtap="nextMonth">
+        <text>▶</text>
+      </view>
+    </view>
+    
+    <view class="weekdays">
+      <view class="weekday" wx:for="{{weekdays}}" wx:key="*this">{{item}}</view>
+    </view>
+    
+    <view class="calendar-grid">
+      <view 
+        class="calendar-day {{item ? (item.isToday ? 'today' : '') : 'empty'}} {{selectedDate === item.date ? 'selected' : ''}}"
+        wx:for="{{calendarData}}" 
+        wx:key="index"
+        data-date="{{item.date}}"
+        bindtap="selectDate"
+      >
+        <view wx:if="{{item}}">
+          <view class="day-number">{{item.day}}</view>
+          <view class="day-income" wx:if="{{dailyData[item.date]}}">
+            ¥{{dailyData[item.date].netIncome.toFixed(0)}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="daily-detail card" wx:if="{{selectedDate}}">
+    <view class="detail-header flex-between">
+      <view class="detail-title">{{selectedDate}} 明细</view>
+      <view class="detail-summary">
+        <text class="text-sm text-gray">工时：{{selectedDayStats.totalHours}}h</text>
+        <text class="text-sm text-success ml-20">收入：¥{{selectedDayStats.totalIncome.toFixed(2)}}</text>
+      </view>
+    </view>
+    
+    <view class="record-list" wx:if="{{selectedDayRecords.length > 0}}">
+      <view 
+        class="record-item" 
+        wx:for="{{selectedDayRecords}}" 
+        wx:key="id"
+        data-record="{{item}}"
+        bindtap="editRecord"
+      >
+        <view class="record-icon {{getTypeClass(item.type)}}">
+          {{getTypeIcon(item.type)}}
+        </view>
+        <view class="record-info">
+          <view class="record-type">{{getTypeName(item.type)}}</view>
+          <view class="record-desc text-sm text-gray">{{getRecordDesc(item)}}</view>
+        </view>
+        <view class="record-amount {{getTypeClass(item.type)}}">
+          {{getTypeClass(item.type) === 'income' ? '+' : '-'}}¥{{Math.abs(getRecordAmount(item)).toFixed(2)}}
+        </view>
+      </view>
+    </view>
+    
+    <view class="empty" wx:else>
+      <text>今日暂无记录</text>
+    </view>
+    
+    <view class="detail-actions">
+      <button class="btn-primary add-btn" bindtap="addRecordForDate">
+        + 追加记录
+      </button>
+    </view>
+  </view>
+</view>
+
+<view class="fab" bindtap="goToAddRecord">
+  <text class="fab-icon">+</text>
+</view>
+
+<view class="modal-mask" wx:if="{{showBookModal}}" bindtap="hideBookSelector">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-title">选择账本</view>
+    <view class="book-list">
+      <view 
+        class="book-item {{currentBook.id === item.id ? 'active' : ''}}"
+        wx:for="{{books}}" 
+        wx:key="id"
+        data-book="{{item}}"
+        bindtap="selectBook"
+      >
+        <text>{{item.name}}</text>
+        <text class="book-rate">¥{{item.hourlyRate}}/h</text>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-secondary" bindtap="hideBookSelector">取消</button>
+      <button class="btn-primary" bindtap="goToBooks">管理账本</button>
+    </view>
+  </view>
+</view>

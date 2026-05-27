@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="header">
+    <view class="title">我的账本</view>
+    <view class="subtitle">共 {{books.length}} 个账本</view>
+  </view>
+
+  <view class="book-list">
+    <view 
+      class="book-card card {{currentBookId === item.id ? 'active' : ''}}"
+      wx:for="{{books}}" 
+      wx:key="id"
+      data-book="{{item}}"
+      bindtap="selectBook"
+    >
+      <view class="book-header">
+        <view class="book-name">{{item.name}}</view>
+        <view class="book-status" wx:if="{{currentBookId === item.id}}">使用中</view>
+      </view>
+      
+      <view class="book-stats">
+        <view class="stat">
+          <text class="stat-label">时薪</text>
+          <text class="stat-value">¥{{item.hourlyRate}}/h</text>
+        </view>
+        <view class="stat">
+          <text class="stat-label">加班倍率</text>
+          <text class="stat-value">{{item.overtimeRate}}x</text>
+        </view>
+        <view class="stat">
+          <text class="stat-label">记录数</text>
+          <text class="stat-value">{{getRecordCount(item.id)}}条</text>
+        </view>
+      </view>
+
+      <view class="book-actions">
+        <button class="action-btn edit" size="mini" data-book="{{item}}" bindtap="editBook">
+          编辑
+        </button>
+        <button 
+          class="action-btn delete" 
+          size="mini" 
+          data-book="{{item}}" 
+          bindtap="deleteBook"
+          wx:if="{{books.length > 1}}"
+        >
+          删除
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="addBook">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

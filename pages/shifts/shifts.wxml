@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="month-selector card">
+    <view class="month-nav" bindtap="prevMonth">
+      <text>◀</text>
+    </view>
+    <picker mode="date" fields="month" value="{{monthPickerValue}}" bindchange="onMonthChange">
+      <view class="month-title">{{currentYear}}年{{currentMonth}}月</view>
+    </picker>
+    <view class="month-nav" bindtap="nextMonth">
+      <text>▶</text>
+    </view>
+  </view>
+
+  <view class="summary-card card">
+    <view class="summary-title">班次汇总</view>
+    <view class="summary-stats">
+      <view class="stat-item">
+        <text class="stat-label">班次总数</text>
+        <text class="stat-value text-primary">{{shiftSummary.totalShifts}}次</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">总工时</text>
+        <text class="stat-value text-success">{{shiftSummary.totalHours}}h</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-label">总收入</text>
+        <text class="stat-value text-warning">¥{{shiftSummary.totalIncome.toFixed(2)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="shift-list">
+    <view class="shift-card card" wx:for="{{shiftList}}" wx:key="name">
+      <view class="shift-header">
+        <view class="shift-name">{{item.name}}</view>
+        <view class="shift-stats">
+          <text class="stat">{{item.recordCount}}次</text>
+          <text class="stat">{{item.totalHours.toFixed(1)}}h</text>
+          <text class="stat text-success">¥{{item.totalIncome.toFixed(2)}}</text>
+        </view>
+      </view>
+      
+      <view class="shift-days">
+        <view 
+          class="day-tag" 
+          wx:for="{{item.workDays}}" 
+          wx:key="date"
+          data-date="{{item.date}}"
+          bindtap="goToDate"
+        >
+          {{item.day}}日
+        </view>
+      </view>
+
+      <view class="shift-detail" wx:if="{{item.records.length > 0}}">
+        <view class="detail-item" wx:for="{{item.records}}" wx:key="id" wx:for-item="record">
+          <view class="detail-date">{{record.date}}</view>
+          <view class="detail-info">
+            <text class="type">{{getTypeName(record.type)}}</text>
+            <text class="hours">{{record.hours}}h</text>
+          </view>
+          <view class="detail-amount text-success">+¥{{getRecordAmount(record).toFixed(2)}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{shiftList.length === 0}}">
+      <text>本月暂无班次记录</text>
+    </view>
+  </view>
+</view>
